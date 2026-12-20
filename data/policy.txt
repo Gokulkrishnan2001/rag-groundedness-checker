@@ -1,0 +1,4 @@
+Return Policy for items  in  XYZ Company . 
+products can only be returned within 14 days from the date of purchase. 
+Customers must pay the return packaging fee.
+Opened electronics are not eligible for a refund.

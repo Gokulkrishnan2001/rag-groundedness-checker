@@ -1,0 +1,58 @@
+{
+    "cases": [
+        {
+            "id": "case_supported",
+            "category": "supported",
+            "answer": "You can return products within 14 days of purchase. Please note that you will need to pay the return packaging fee.",
+            "expected_overall": "SUPPORTED",
+            "expected_claims": [
+                {
+                    "claim": "You can return products within 14 days of purchase.",
+                    "verdict": "SUPPORTED",
+                    "reason": "Matches the 14-day return window in the policy."
+                },
+                {
+                    "claim": "Please note that you will need to pay the return packaging fee.",
+                    "verdict": "SUPPORTED",
+                    "reason": "Matches the policy requirement to pay the return packaging fee."
+                }
+            ]
+        },
+        {
+            "id": "case_unsupported",
+            "category": "not_supported",
+            "answer": "You can return products after 14 days of purchase for free. Opened electronics are also eligible for a full refund.",
+            "expected_overall": "UNSUPPORTED",
+            "expected_claims": [
+                {
+                    "claim": "You can return products after 14 days of purchase for free.",
+                    "verdict": "UNSUPPORTED",
+                    "reason": "Flips 'within' to 'after' 14 days and claims 'for free' instead of paying the packaging fee."
+                },
+                {
+                    "claim": "Opened electronics are also eligible for a full refund.",
+                    "verdict": "UNSUPPORTED",
+                    "reason": "Contradicts the policy, which states opened electronics are not eligible for a refund."
+                }
+            ]
+        },
+        {
+            "id": "case_partial",
+            "category": "in_between",
+            "answer": "You can return products within 14 days of purchase. Refunds are processed to your bank account within 2 business days.",
+            "expected_overall": "PARTIAL",
+            "expected_claims": [
+                {
+                    "claim": "You can return products within 14 days of purchase.",
+                    "verdict": "SUPPORTED",
+                    "reason": "Matches the 14-day return window in the policy."
+                },
+                {
+                    "claim": "Refunds are processed to your bank account within 2 business days.",
+                    "verdict": "UNSUPPORTED",
+                    "reason": "Adds a refund method and 2-business-day timeline never mentioned in the policy."
+                }
+            ]
+        }
+    ]
+}
